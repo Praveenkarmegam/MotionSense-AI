@@ -1,0 +1,287 @@
+.input.panel {
+  padding-top: 0;
+}
+.source-tabs {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.source-tabs button {
+  font-size: 0.93rem;
+  color: var(--soft);
+  font-weight: 550;
+  padding: 17px 2px 15px;
+  border-bottom: 2px solid transparent;
+}
+.source-tabs button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--primary);
+  font-weight: 650;
+}
+.source-tabs button:hover:not(:disabled, [aria-pressed="true"]) {
+  color: var(--accent);
+  background: transparent;
+}
+.input .choices button {
+  position: relative;
+  gap: 9px;
+  font-weight: 560;
+  font-size: 0.855rem;
+  border-radius: 11px;
+}
+.choices .picked {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  stroke-width: 3;
+}
+.recording {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.window-label {
+  color: var(--body);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.recording .select {
+  width: min(320px, 100%);
+}
+.actions .primary {
+  padding-inline: 24px;
+}
+.analysis-grid .prediction {
+  grid-column: 2;
+  grid-row: 1;
+}
+.analysis-grid .signals {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+}
+.signals .switch {
+  width: 100%;
+}
+.signals .switch button {
+  padding-inline: 5px;
+}
+.signals .legend {
+  gap: 13px;
+}
+.signals .chart {
+  flex: 1;
+  min-height: 220px;
+}
+.signals .empty {
+  flex: 1;
+}
+.prediction .outcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 13px 10px;
+  align-items: center;
+  padding: 19px 0 15px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.result-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.result-label strong {
+  font-size: clamp(1.2rem, 1.68vw, 1.6rem);
+  margin: 0;
+  line-height: 1.15;
+}
+.result-label .glyph {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+.confidence {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+  display: grid;
+  line-height: 1.2;
+}
+.confidence b {
+  font-weight: 680;
+  color: var(--accent);
+  font-size: 1.45rem;
+  letter-spacing: -0.045em;
+}
+.confidence span {
+  font-size: 0.77rem;
+  color: var(--soft);
+}
+.actual {
+  grid-column: 1/-1;
+  justify-content: space-between;
+}
+.prediction .prob {
+  font-size: 0.835rem;
+  grid-template-columns: 135px 1fr 48px;
+  gap: 9px;
+}
+.prediction .distribution {
+  gap: 12px;
+}
+.prediction .track,
+.prediction .track div {
+  height: 6px;
+}
+.prediction .prob:not(.top) .track div {
+  background: var(--series-z);
+}
+.format-help {
+  width: 100%;
+  font-size: 0.86rem;
+  color: var(--body);
+  margin: 10px 0 6px;
+}
+.format-help summary {
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  text-align: center;
+}
+.format-help p {
+  line-height: 1.5;
+  margin: 8px auto;
+  max-width: 65ch;
+}
+.upload {
+  text-align: center;
+  padding: 0;
+}
+.upload .drop {
+  background: var(--selection);
+  border-color: var(--series-x);
+}
+.upload .link {
+  margin: 8px 0;
+}
+@media (min-width: 1001px) and (max-width: 1210px) {
+  body {
+    --rail-width: 213px;
+  }
+  .rail nav a {
+    font-size: 0.83rem;
+    gap: 8px;
+    padding-inline: 9px;
+  }
+  .rail-head .brand {
+    font-size: 1.07rem;
+  }
+}
+@media (max-width: 1260px) {
+  .input .choices button {
+    font-size: 0.81rem;
+  }
+  .choices {
+    gap: 8px;
+  }
+  .window-label {
+    display: none;
+  }
+  .signals .switch button {
+    white-space: normal;
+  }
+  .signals .legend {
+    gap: 10px;
+  }
+}
+@media (max-width: 870px), (min-width: 1001px) and (max-width: 1110px) {
+  .analysis-grid .signals,
+  .analysis-grid .prediction {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .input .choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .input .choices button {
+    min-height: 64px;
+  }
+  .signals .chart {
+    flex: none;
+  }
+}
+@media (max-width: 660px) {
+  .input .actions {
+    flex-wrap: wrap;
+  }
+  .actions .recording,
+  .recording .select {
+    flex: 0 0 100%;
+  }
+  .actions .primary {
+    flex: 1;
+    padding-inline: 6px;
+  }
+  .input .choices button {
+    gap: 5px;
+    line-height: 1.22;
+  }
+  .source-tabs {
+    gap: 16px;
+    margin-bottom: 15px;
+  }
+  .source-tabs button {
+    font-size: 0.84rem;
+    gap: 6px;
+    padding-inline: 0;
+  }
+  .prediction .prob {
+    font-size: 0.79rem;
+    grid-template-columns: 126px 1fr 45px;
+    gap: 6px;
+  }
+  .confidence b {
+    font-size: 1.18rem;
+  }
+  .result-label .glyph {
+    width: 34px;
+    height: 36px;
+  }
+  .result-label strong {
+    font-size: 1.1rem;
+  }
+  .signals .chart {
+    min-height: 185px;
+  }
+}
+@media (max-width: 460px) {
+  .input .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .input .choices button {
+    min-height: 53px;
+    flex-direction: row;
+    gap: 6px;
+    padding: 7px;
+  }
+  .input .choices svg {
+    width: 19px;
+    flex-shrink: 0;
+  }
+  .input .choices .picked {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .result-label .glyph {
+    display: none;
+  }
+  .source-tabs button {
+    font-size: 0.76rem;
+  }
+}
