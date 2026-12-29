@@ -94,6 +94,16 @@ async def unexpected(request, exc):
     return error(500, "Unable to complete this request. Please retry.")
 
 
+@app.get("/", include_in_schema=False)
+def root():
+    return {
+        "name": "MotionSense AI API",
+        "status": "ok",
+        "health": "/api/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/api/health")
 def health(request: Request) -> schemas.Health:
     return schemas.Health(ready=request.app.state.predictor.model is not None,

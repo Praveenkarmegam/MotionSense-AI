@@ -21,6 +21,9 @@ def icon():
     return FileResponse(DIST / "pulse.svg")
 
 
+app.router.routes[:] = [route for route in app.router.routes if getattr(route, "path", None) != "/"]
+
+
 @app.get("/", include_in_schema=False)
 @app.get("/about", include_in_schema=False)
 @app.get("/performance", include_in_schema=False)
